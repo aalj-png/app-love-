@@ -1,150 +1,67 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Love App</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', sans-serif;
-}
-
-body {
-  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* 📱 téléphone */
-.phone {
-  width: 320px;
-  height: 600px;
-  background: white;
-  border-radius: 30px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-  overflow: hidden;
-  position: relative;
-}
-
-/* header */
-.header {
-  padding: 15px;
-  text-align: center;
-  font-weight: bold;
-  color: #e91e63;
-}
-
-/* contenu */
-.content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 80%;
-}
-
-img {
-  width: 120px;
-  animation: float 2s infinite ease-in-out;
-}
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-h2 {
-  margin-top: 15px;
-  color: #e91e63;
-}
-
-/* boutons */
-.buttons {
-  margin-top: 30px;
-  width: 100%;
-  display: flex;
-  justify-content: space-around;
-}
-
-button {
-  padding: 12px 25px;
-  border-radius: 25px;
-  border: none;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.yes {
-  background: #e91e63;
-  color: white;
-  box-shadow: 0 5px 15px rgba(233,30,99,0.4);
-}
-
-.no {
-  background: white;
-  border: 2px solid #e91e63;
-  color: #e91e63;
-}
-
-/* popup */
-.popup {
-  position: absolute;
-  bottom: -100%;
-  left: 0;
-  width: 100%;
-  background: #fff;
-  padding: 20px;
-  text-align: center;
-  border-top-left-radius: 20px;
-  border-top-right-radius: 20px;
-  transition: 0.4s;
-}
-
-.popup.show {
-  bottom: 0;
-}
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Application Love Interactive - Wach Katbghini?">
+  <meta name="theme-color" content="#e91e63">
+  
+  <title>💖 App Love - Wach Katbghini?</title>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="src/styles.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>💖</text></svg>">
 </head>
 <body>
-
-<div class="phone">
-  <div class="header">💖 Love App</div>
-
-  <div class="content">
-    <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
-    <h2>Wach Katbghini? 😏</h2>
-
-    <div class="buttons">
-      <button class="yes" onclick="showLove()">AH ❤️</button>
-      <button class="no" onclick="moveBtn(this)">LA 😅</button>
+  <div class="app-container">
+    <!-- Phone Mockup -->
+    <div class="phone">
+      <!-- Status Bar -->
+      <div class="header">💖 Love App</div>
+      
+      <!-- Main Content -->
+      <div class="content">
+        <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" 
+             alt="Love Heart Icon" 
+             loading="lazy">
+        <h2>Wach Katbghini? 😏</h2>
+        
+        <!-- Buttons -->
+        <div class="buttons">
+          <button class="btn-yes">AH ❤️</button>
+          <button class="btn-no">LA 😅</button>
+        </div>
+      </div>
+      
+      <!-- Popup Notification -->
+      <div class="popup">
+        <h3>Ana tanbghik 😍❤️</h3>
+        <p>nta/nti hayat dyali 💕</p>
+        <button class="popup-btn">OK 💋</button>
+      </div>
+    </div>
+    
+    <!-- Info Panel -->
+    <div class="info-panel">
+      <h1>💕 App Love</h1>
+      <p>Une application interactive et mignonne pour demander "Wach Katbghini?" à ta personne préférée.</p>
+      
+      <ul class="features">
+        <li>Interface moderne et responsive</li>
+        <li>Animations fluides et naturelles</li>
+        <li>Le bouton "NO" qui s'échappe</li>
+        <li>Message surprise à la fin</li>
+      </ul>
+      
+      <p style="margin-top: 20px; font-size: 12px; opacity: 0.8;">
+        Made with ❤️ | v1.0.0
+      </p>
     </div>
   </div>
-
-  <div class="popup" id="popup">
-    <h3>Ana tanbghik 😍❤️</h3>
-    <p>nta/nti hayat dyali 💕</p>
-  </div>
-</div>
-
-<script>
-function showLove() {
-  document.getElementById("popup").classList.add("show");
-}
-
-function moveBtn(btn) {
-  const x = Math.random() * 150 - 75;
-  const y = Math.random() * 150 - 75;
-  btn.style.transform = `translate(${x}px, ${y}px)`;
-}
-</script>
-
+  
+  <!-- Scripts -->
+  <script src="src/app.js" defer></script>
 </body>
 </html>
